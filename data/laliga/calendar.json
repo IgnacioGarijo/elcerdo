@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T17:08:44.212Z",
-  "scrapedAt": "2026-11-29T17:08:44.212Z",
+  "updatedAt": "2026-11-30T21:39:39.531Z",
+  "scrapedAt": "2026-11-30T21:39:39.531Z",
   "source": "https://www.laliga.com/laliga-easports/calendario",
   "fallbackSource": "https://as.com/resultados/futbol/primera/calendario/",
   "status": "as-calendar-dates",
@@ -393,21 +393,21 @@
     },
     {
       "round": 17,
-      "firstKickoffLocal": "2026-12-20T19:00:00",
+      "firstKickoffLocal": "2026-12-19T19:00:00",
       "start": {
         "year": 2026,
         "month": 12,
-        "day": 20,
+        "day": 19,
         "hour": 19,
         "minute": 0
       },
-      "date": "2026-12-20",
+      "date": "2026-12-19",
       "kickoffTime": "19:00",
       "confidence": "as-calendar-date",
       "matches": [
         {
           "round": 17,
-          "date": "2026-12-20",
+          "date": "2026-12-19",
           "kickoffTime": null,
           "home": null,
           "away": null,
