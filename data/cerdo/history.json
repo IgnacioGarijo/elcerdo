@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T06:03:51.495Z",
+  "updatedAt": "2026-12-03T10:37:23.015Z",
   "note": "Histórico inicial editable. Las automatizaciones diarias podrán actualizar este archivo con las víctimas reales y conservar las dos tarjetas elegidas por el cerdo en cada jornada.",
   "rounds": [
     {
@@ -168,6 +168,18 @@
       "cards": [
         "img/img4.jpg",
         "img/img3.jpg"
+      ]
+    },
+    {
+      "round": 23,
+      "status": "closed",
+      "victims": [
+        "Heung Min Dad",
+        "Don Manuel Ruíz de Lopera"
+      ],
+      "cards": [
+        "img/img5.jpg",
+        "img/img7.jpeg"
       ]
     }
   ]
