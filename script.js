@@ -40,8 +40,8 @@ const images = [
 ];
 
 const BUILD_VERSION = {
-  label: "web jornadas-solapadas",
-  updatedAt: "2026-12-07T02:30:00+01:00"
+  label: "web stats-dos-columnas",
+  updatedAt: "2026-12-07T02:35:00+01:00"
 };
 
 const cardTeams = new Map([
@@ -938,10 +938,10 @@ function renderStatsCharts(tab, stats) {
 function basePlotLayout(height = 360) {
   return {
     height,
-    margin: { l: 118, r: 18, t: 14, b: 42 },
+    margin: { l: matchMedia("(max-width: 759px)").matches ? 65 : 118, r: 10, t: 14, b: 42 },
     paper_bgcolor: "rgba(0,0,0,0)",
     plot_bgcolor: "rgba(0,0,0,0)",
-    font: { family: "Inter, system-ui, sans-serif", color: "#f8fbff", size: 11 },
+    font: { family: "Inter, system-ui, sans-serif", color: "#f8fbff", size: matchMedia("(max-width: 759px)").matches ? 8 : 11 },
     hoverlabel: { bgcolor: "#050713", bordercolor: "#66fff1", font: { color: "#f8fbff" } },
     xaxis: { fixedrange: true, gridcolor: "rgba(102,255,241,.13)", zerolinecolor: "rgba(255,85,223,.24)" },
     yaxis: { fixedrange: true, gridcolor: "rgba(102,255,241,.08)", zerolinecolor: "rgba(255,85,223,.16)" },
@@ -1048,7 +1048,7 @@ function plotPositionProgress(id, rows) {
     };
   }), {
     ...basePlotLayout(380),
-    margin: { l: 54, r: 18, t: 14, b: 74 },
+    margin: { l: matchMedia("(max-width: 759px)").matches ? 30 : 54, r: 10, t: 14, b: 74 },
     yaxis: { ...basePlotLayout().yaxis, autorange: "reversed", dtick: 1, title: "Posición" },
     xaxis: { ...basePlotLayout().xaxis, title: "Jornada" }
   }, plotConfig);
