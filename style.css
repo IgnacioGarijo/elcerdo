@@ -284,6 +284,17 @@ img, svg { max-width: 100%; }
   white-space: nowrap;
 }
 
+.victim-row { grid-template-columns: minmax(82px, .95fr) minmax(0, 1.55fr); }
+.victim-bars { display: grid; gap: 4px; }
+.victim-bar { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 6px; font-size: .72rem; }
+.victim-bar .bar-track { height: 8px; }
+.victim-bar .selected { background: var(--cyan); }
+.victim-bar .paid { background: var(--pink); }
+.victim-legend { display: flex; justify-content: flex-end; gap: 14px; font-size: .7rem; margin-bottom: 8px; }
+.victim-legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--cyan); }
+.victim-legend span:last-child::before { background: var(--pink); }
+.pig-accuracy { margin-bottom: 16px; }
+
 .bar-track {
   height: 12px;
   overflow: hidden;
@@ -939,6 +950,7 @@ th {
     grid-template-columns: minmax(54px, 0.82fr) minmax(0, 1fr) minmax(30px, auto);
     gap: 6px;
   }
+  .victim-row { grid-template-columns: minmax(75px, .82fr) minmax(0, 1fr); }
 
   .race-chart {
     min-height: calc(var(--race-rows, 7) * 42px);

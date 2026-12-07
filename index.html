@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="img/icons/moneda-192.png">
   <link rel="apple-touch-icon" href="img/icons/moneda-192.png">
-  <link rel="stylesheet" href="style.css?v=awards-v3">
+  <link rel="stylesheet" href="style.css?v=rounds-v1">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
@@ -57,16 +57,6 @@
       </section>
 
       <section class="panel">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Oráculo porcino</p>
-            <h2>Puntería del cerdo</h2>
-          </div>
-        </div>
-        <div id="pig-accuracy" class="pig-accuracy"></div>
-      </section>
-
-      <section class="panel">
         <div class="section-head compact-head">
           <div>
             <p class="eyebrow">Histórico</p>
@@ -74,6 +64,7 @@
           </div>
           <select id="pig-round-select" class="neon-select" aria-label="Elegir jornada del cerdo"></select>
         </div>
+        <div id="pig-accuracy" class="pig-accuracy"></div>
         <div id="pig-round-detail" class="round-card-detail"></div>
       </section>
     </section>
@@ -177,6 +168,6 @@
 
   <audio id="evil-laugh" src="risa.mp3" preload="auto"></audio>
   <div id="coin-container"></div>
-  <script src="script.js?v=awards-v3"></script>
+  <script src="script.js?v=rounds-v1"></script>
 </body>
 </html>

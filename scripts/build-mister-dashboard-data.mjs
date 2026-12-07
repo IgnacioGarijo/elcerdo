@@ -313,7 +313,6 @@ function rowsLookLikeSameScoreboard(rowsA = [], rowsB = []) {
 }
 
 function isMeaningfulLiveRound(round, latestClosedRound, latestClosedRows, calendar, now = new Date()) {
-  if (Number(round.round) <= latestClosedRound) return false;
   const calendarRound = (calendar?.rounds || []).find((item) => Number(item.round) === Number(round.round));
   const startDate = roundStartDate(calendarRound);
   if (startDate && startDate > now) return false;
@@ -361,7 +360,11 @@ function reconcilePigHistory(pigHistory, closedRounds, calendar = {}) {
   const existingByRound = new Map((pigHistory?.rounds || []).map((pigRound) => [Number(pigRound.round), pigRound]));
   const roundNumbers = [...new Set([
     ...(pigHistory?.rounds || []).map((pigRound) => Number(pigRound.round)),
-    ...(closedRounds || []).map((round) => Number(round.round))
+    ...(closedRounds || []).map((round) => Number(round.round)),
+    ...(calendar.rounds || []).filter((round) => {
+      const start = roundStartDate(round);
+      return start && start.getTime() - 24 * 60 * 60 * 1000 <= Date.now();
+    }).map((round) => Number(round.round))
   ])].filter(Number.isFinite).sort((a, b) => a - b);
   let changed = false;
 
@@ -373,7 +376,11 @@ function reconcilePigHistory(pigHistory, closedRounds, calendar = {}) {
       cards: pigCardsForRound(roundNumber, calendar)
     };
     const closedRound = closedByRound.get(Number(pigRound.round));
-    if (!closedRound?.rows?.length) return pigRound;
+    if (!closedRound?.rows?.length) {
+      const pending = { ...pigRound, status: "pending", victims: [] };
+      if (JSON.stringify(pending) !== JSON.stringify(pigRound)) changed = true;
+      return pending;
+    }
     const ordered = [...closedRound.rows].sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999));
     const victims = ordered.slice(-2).reverse().map((row) => row.name).filter(Boolean);
     const nextRound = {
@@ -648,6 +655,7 @@ function slimRoundForDashboard(round) {
 }
 
 function isClosedRound(round, feedClosedRounds) {
+  if (round.matches?.length && round.matches.some((match) => match.status !== "played")) return false;
   if (feedClosedRounds.some((item) => item.round === round.round)) return true;
   if (round.status === "closed") return true;
   return false;

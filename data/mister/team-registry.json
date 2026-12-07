@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-19T23:44:46.357Z",
+  "updatedAt": "2026-12-07T01:30:15.526Z",
   "teams": [
     {
       "managerId": "15420188",
@@ -29,6 +29,16 @@
       ]
     },
     {
+      "managerId": "10359824",
+      "currentName": "Llourinho",
+      "initials": "L",
+      "color": "#f8fbff",
+      "aliases": [
+        "Olivito",
+        "Llourinho"
+      ]
+    },
+    {
       "managerId": "13365280",
       "currentName": "Lolo Tierra",
       "initials": "LT",
@@ -36,15 +46,6 @@
       "aliases": [
         "Lolo Tierra",
         "Mikel Poyarzabal"
-      ]
-    },
-    {
-      "managerId": "10359824",
-      "currentName": "Olivito",
-      "initials": "O",
-      "color": "#f8fbff",
-      "aliases": [
-        "Olivito"
       ]
     },
     {

@@ -40,8 +40,8 @@ const images = [
 ];
 
 const BUILD_VERSION = {
-  label: "web automation-fix-v1",
-  updatedAt: "2026-09-20T01:45:00+02:00"
+  label: "web jornadas-solapadas",
+  updatedAt: "2026-12-07T02:30:00+01:00"
 };
 
 const cardTeams = new Map([
@@ -414,18 +414,24 @@ function setupAwardTooltips() {
 
 
 function renderPigHistory() {
-  const counts = new Map(state.teams.map(team => [team.name, 0]));
+  const counts = new Map(state.teams.map(team => [team.name, { selected: 0, paid: 0 }]));
   for (const round of state.pigHistory.rounds || []) {
-    for (const victim of round.victims || []) counts.set(victim, (counts.get(victim) || 0) + 1);
+    for (const card of round.cards || []) {
+      const name = canonicalTeamName(cardTeamName(card));
+      if (counts.has(name)) counts.get(name).selected += 1;
+    }
+    if (round.status === "closed") for (const victim of round.victims || []) {
+      const name = canonicalTeamName(victim);
+      if (counts.has(name)) counts.get(name).paid += 1;
+    }
   }
 
-  const rows = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const max = Math.max(1, ...rows.map(([, count]) => count));
-  els.victimChart.innerHTML = rows.map(([name, count]) => `
+  const rows = Array.from(counts.entries()).sort((a, b) => b[1].selected - a[1].selected || a[0].localeCompare(b[0]));
+  const max = Math.max(1, ...rows.flatMap(([, count]) => [count.selected, count.paid]));
+  els.victimChart.innerHTML = `<div class="victim-legend"><span>Seleccionado</span><span>Ha pagado</span></div>` + rows.map(([name, count]) => `
     <div class="victim-row">
       <span class="victim-name">${escapeHtml(name)}</span>
-      <span class="bar-track"><span class="bar-fill" style="--bar:${(count / max) * 100}%"></span></span>
-      <span class="bar-value">${count}</span>
+      <span class="victim-bars"><span class="victim-bar"><span class="bar-track"><span class="bar-fill selected" style="--bar:${count.selected / max * 100}%"></span></span><b>${count.selected}</b></span><span class="victim-bar"><span class="bar-track"><span class="bar-fill paid" style="--bar:${count.paid / max * 100}%"></span></span><b>${count.paid}</b></span></span>
     </div>
   `).join("");
 
@@ -434,7 +440,9 @@ function renderPigHistory() {
   els.pigRoundSelect.innerHTML = (state.pigHistory.rounds || [])
     .map(round => `<option value="${round.round}">J${round.round}</option>`)
     .join("");
-  els.pigRoundSelect.value = String((state.pigHistory.rounds || []).at(-1)?.round || 1);
+  const activeRound = getCurrentRoundState(new Date()).event?.round;
+  const latestStarted = (state.dashboard?.calendar?.rounds || []).filter(item => item.start && dateFromSpainTime(item.start) <= new Date() && (state.pigHistory.rounds || []).some(round => round.round === item.round)).sort((a, b) => dateFromSpainTime(b.start) - dateFromSpainTime(a.start));
+  els.pigRoundSelect.value = String((state.pigHistory.rounds || []).some(round => round.round === activeRound) ? activeRound : latestStarted[0]?.round || (state.pigHistory.rounds || []).at(-1)?.round || 1);
   els.pigRoundSelect.addEventListener("change", renderPigRoundDetail);
   renderPigRoundDetail();
 }
@@ -451,23 +459,6 @@ function renderPigAccuracy() {
     <div class="metric-grid">
       <div class="metric"><strong>${pct}%</strong><span>puntería total</span></div>
       <div class="metric"><strong>${results.correct}/${results.total}</strong><span>tarjetas acertadas</span></div>
-    </div>
-    <div class="pig-accuracy-list">
-      ${results.rounds.map(round => `
-        <div class="pig-accuracy-round">
-          <div>
-            <strong>J${round.round}</strong>
-            <span>Diana: ${round.targets.map(escapeHtml).join(" / ")}</span>
-          </div>
-          <div class="pig-predictions">
-            ${round.predictions.map(prediction => `
-              <span class="prediction-chip ${prediction.hit ? "hit" : "miss"}" title="${escapeAttr(prediction.team)}">
-                ${prediction.hit ? "✓" : "×"} ${escapeHtml(teamInitials(prediction.team))}
-              </span>
-            `).join("")}
-          </div>
-        </div>
-      `).join("")}
     </div>
   `;
 }
@@ -729,7 +720,9 @@ function buildAwardCounts() {
 function setupRoundSelect() {
   const rounds = [...state.closedRounds, ...state.liveRounds].sort((a, b) => a.round - b.round);
   els.roundSelect.innerHTML = rounds.map(round => `<option value="${round.round}">J${round.round}</option>`).join("");
-  els.roundSelect.value = String(rounds.at(-1)?.round || latestClosedRound());
+  const active = getCurrentRoundState(new Date()).event?.round;
+  const started = (state.dashboard?.calendar?.rounds || []).filter(item => item.start && dateFromSpainTime(item.start) <= new Date() && rounds.some(round => round.round === item.round)).sort((a, b) => dateFromSpainTime(b.start) - dateFromSpainTime(a.start));
+  els.roundSelect.value = String(rounds.some(round => round.round === active) ? active : started[0]?.round || rounds.at(-1)?.round || latestClosedRound());
   els.roundSelect.addEventListener("change", renderRound);
 }
 
@@ -1356,7 +1349,7 @@ function dateFromSpainTime({ year, month, day, hour, minute }) {
 function buildRoundEvents() {
   const revealBeforeStartMs = 24 * 60 * 60 * 1000;
   const visibleAfterStartMs = (4 * 24 + 6) * 60 * 60 * 1000;
-  const latestClosed = latestClosedRound();
+  const closed = new Set(state.closedRounds.map(round => Number(round.round)));
   const dynamicSchedule = state.dashboard?.calendar?.rounds?.length
     ? state.dashboard.calendar.rounds.map(round => ({
       round: round.round,
@@ -1369,12 +1362,21 @@ function buildRoundEvents() {
       startDate: dateFromSpainTime(item.start)
     }));
 
+  for (const round of state.liveRounds) {
+    const original = dynamicSchedule.find(item => Number(item.round) === Number(round.round));
+    const later = (round.matches || []).filter(match => match.status !== "played" && match.date?.ts)
+      .map(match => new Date(match.date.ts * 1000))
+      .filter(date => date > new Date() && original?.startDate && date - original.startDate > 7 * 86400000)
+      .sort((a, b) => a - b)[0];
+    if (later) dynamicSchedule.push({ round: round.round, startDate: later, status: "resumption" });
+  }
+
   const relevantSchedule = dynamicSchedule
     .map(item => ({
       ...item,
       startDate: item.startDate || dateFromSpainTime(item.start)
     }))
-    .filter(item => Number(item.round) > latestClosed && item.startDate instanceof Date && !Number.isNaN(item.startDate.getTime()))
+    .filter(item => !closed.has(Number(item.round)) && item.startDate instanceof Date && !Number.isNaN(item.startDate.getTime()))
     .sort((a, b) => a.startDate - b.startDate || Number(a.round) - Number(b.round));
 
   return relevantSchedule.map((item, index) => {
@@ -1392,10 +1394,10 @@ function buildRoundEvents() {
 
 function getCurrentRoundState(now) {
   const roundEvents = buildRoundEvents();
-  for (const event of roundEvents) {
-    if (now >= event.revealDate && now < event.resetDate) return { mode: "cards", event };
-    if (now < event.revealDate) return { mode: "countdown", event, targetDate: event.revealDate };
-  }
+  const active = roundEvents.filter(event => now >= event.revealDate && now < event.resetDate).at(-1);
+  if (active) return { mode: "cards", event: active };
+  const next = roundEvents.find(event => now < event.revealDate);
+  if (next) return { mode: "countdown", event: next, targetDate: next.revealDate };
   return { mode: "finished", event: roundEvents.at(-1) };
 }
 
