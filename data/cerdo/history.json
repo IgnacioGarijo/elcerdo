@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T22:06:13.235Z",
+  "updatedAt": "2026-12-08T20:48:25.441Z",
   "note": "Histórico inicial editable. Las automatizaciones diarias podrán actualizar este archivo con las víctimas reales y conservar las dos tarjetas elegidas por el cerdo en cada jornada.",
   "rounds": [
     {
@@ -172,7 +172,7 @@
       "status": "closed",
       "victims": [
         "Alex Ballena",
-        "Don Manuel Ruíz de Lopera"
+        "Rodando Nazário"
       ],
       "cards": [
         "img/img5.jpg",
