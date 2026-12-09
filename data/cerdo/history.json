@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:48:25.441Z",
+  "updatedAt": "2026-12-09T23:40:35.449Z",
   "note": "Histórico inicial editable. Las automatizaciones diarias podrán actualizar este archivo con las víctimas reales y conservar las dos tarjetas elegidas por el cerdo en cada jornada.",
   "rounds": [
     {
@@ -88,8 +88,11 @@
     },
     {
       "round": 8,
-      "status": "pending",
-      "victims": [],
+      "status": "closed",
+      "victims": [
+        "Rodando Nazário",
+        "Peter LIM"
+      ],
       "cards": [
         "img/img1.jpg",
         "img/img4.jpg"
