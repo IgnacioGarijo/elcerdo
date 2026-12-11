@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T23:40:35.449Z",
+  "updatedAt": "2026-12-11T01:57:06.326Z",
   "note": "Histórico inicial editable. Las automatizaciones diarias podrán actualizar este archivo con las víctimas reales y conservar las dos tarjetas elegidas por el cerdo en cada jornada.",
   "rounds": [
     {
@@ -91,7 +91,7 @@
       "status": "closed",
       "victims": [
         "Rodando Nazário",
-        "Peter LIM"
+        "Alex Ballena"
       ],
       "cards": [
         "img/img1.jpg",
@@ -180,6 +180,15 @@
       "cards": [
         "img/img5.jpg",
         "img/img6.jpg"
+      ]
+    },
+    {
+      "round": 16,
+      "status": "pending",
+      "victims": [],
+      "cards": [
+        "img/img6.jpg",
+        "img/img5.jpg"
       ]
     },
     {
