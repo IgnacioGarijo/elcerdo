@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-18T15:12:29.676Z",
+  "scrapedAt": "2026-12-19T14:27:40.949Z",
   "source": "https://mister.mundodeportivo.com",
   "communityId": "1263883",
   "page": "standings",
   "url": "https://mister.mundodeportivo.com/standings",
-  "text": "L\nLlourinho\n[email-redacted]\nLigas oficiales\n🎲\nQuiniela\nTus ligas\nManicomio 26/27\nOtros\nAyuda\nX (Twitter)\nInstagram\nTikTok\nAñadir liga\n5,7M\n66\nInicio\nMercado\n0\nEquipo\nTabla\nBuscar\nGeneral\nJornada\n1\nHM\nHeung Min Dad\n9 jugadores · € 110.014.000\n1.067 PTS\n+333\n2\nLT\nLolo Tierra\n20 jugadores · € 142.339.000\n1.008 PTS\n+274\n3\nRN\nRodando Nazário\n13 jugadores · € 120.467.000\n955 PTS\n+221\n4\nDM\nDon Manuel Ruíz de Lopera\n12 jugadores · € 127.359.000\n849 PTS\n+115\n5\nPL\nPeter LIM\n15 jugadores · € 132.801.000\n794 PTS\n+60\n6\nL\nLlourinho\n14 jugadores · € 108.058.000\n734 PTS\n7\nAB\nAlex Ballena\n13 jugadores · € 123.879.000\n605 PTS\n-129\nEvolución de la clasificación\nInvitar amigos",
+  "text": "L\nLlourinho\n[email-redacted]\nLigas oficiales\n🎲\nQuiniela\nTus ligas\nManicomio 26/27\nOtros\nAyuda\nX (Twitter)\nInstagram\nTikTok\nAñadir liga\n432.524\n66\nInicio\nMercado\n2\nEquipo\nTabla\nBuscar\nGeneral\nJornada\n1\nHM\nHeung Min Dad\n13 jugadores · € 119.565.000\n1.074 PTS\n+340\n2\nLT\nLolo Tierra\n19 jugadores · € 139.519.000\n1.014 PTS\n+280\n3\nRN\nRodando Nazário\n13 jugadores · € 120.870.000\n958 PTS\n+224\n4\nDM\nDon Manuel Ruíz de Lopera\n12 jugadores · € 127.590.000\n848 PTS\n+114\n5\nPL\nPeter LIM\n15 jugadores · € 133.922.000\n805 PTS\n+71\n6\nL\nLlourinho\n13 jugadores · € 109.473.000\n734 PTS\n7\nAB\nAlex Ballena\n11 jugadores · € 91.063.000\n605 PTS\n-129\nEvolución de la clasificación\nInvitar amigos",
   "gameweekLinks": [
     {
       "text": "J1",
@@ -103,6 +103,12 @@
       "round": 16
     },
     {
+      "text": "J17",
+      "href": "https://mister.mundodeportivo.com/standings?gw=4058",
+      "gameweekId": "4058",
+      "round": 17
+    },
+    {
       "text": "J23",
       "href": "https://mister.mundodeportivo.com/standings?gw=4064",
       "gameweekId": "4064",
@@ -111,31 +117,31 @@
   ],
   "users": [
     {
-      "text": "1 HM Heung Min Dad 9 jugadores · € 110.014.000 1.067 PTS +333",
+      "text": "1 HM Heung Min Dad 13 jugadores · € 119.565.000 1.074 PTS +340",
       "href": "https://mister.mundodeportivo.com/users/8771310/heung-min-dad"
     },
     {
-      "text": "2 LT Lolo Tierra 20 jugadores · € 142.339.000 1.008 PTS +274",
+      "text": "2 LT Lolo Tierra 19 jugadores · € 139.519.000 1.014 PTS +280",
       "href": "https://mister.mundodeportivo.com/users/13365280/lolo-tierra"
     },
     {
-      "text": "3 RN Rodando Nazário 13 jugadores · € 120.467.000 955 PTS +221",
+      "text": "3 RN Rodando Nazário 13 jugadores · € 120.870.000 958 PTS +224",
       "href": "https://mister.mundodeportivo.com/users/8769466/rodando-nazario"
     },
     {
-      "text": "4 DM Don Manuel Ruíz de Lopera 12 jugadores · € 127.359.000 849 PTS +115",
+      "text": "4 DM Don Manuel Ruíz de Lopera 12 jugadores · € 127.590.000 848 PTS +114",
       "href": "https://mister.mundodeportivo.com/users/8785696/don-manuel-ruiz-de-lopera"
     },
     {
-      "text": "5 PL Peter LIM 15 jugadores · € 132.801.000 794 PTS +60",
+      "text": "5 PL Peter LIM 15 jugadores · € 133.922.000 805 PTS +71",
       "href": "https://mister.mundodeportivo.com/users/12113243/peter-lim"
     },
     {
-      "text": "6 L Llourinho 14 jugadores · € 108.058.000 734 PTS",
+      "text": "6 L Llourinho 13 jugadores · € 109.473.000 734 PTS",
       "href": "https://mister.mundodeportivo.com/users/10359824/llourinho"
     },
     {
-      "text": "7 AB Alex Ballena 13 jugadores · € 123.879.000 605 PTS -129",
+      "text": "7 AB Alex Ballena 11 jugadores · € 91.063.000 605 PTS -129",
       "href": "https://mister.mundodeportivo.com/users/15420188/alex-ballena"
     },
     {
