@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T05:34:59.523Z",
+  "updatedAt": "2026-12-22T16:16:03.955Z",
   "note": "Histórico inicial editable. Las automatizaciones diarias podrán actualizar este archivo con las víctimas reales y conservar las dos tarjetas elegidas por el cerdo en cada jornada.",
   "rounds": [
     {
@@ -192,6 +192,18 @@
       "cards": [
         "img/img6.jpg",
         "img/img5.jpg"
+      ]
+    },
+    {
+      "round": 17,
+      "status": "closed",
+      "victims": [
+        "Don Manuel Ruíz de Lopera",
+        "Peter LIM"
+      ],
+      "cards": [
+        "img/img7.jpeg",
+        "img/img2.jpg"
       ]
     },
     {
